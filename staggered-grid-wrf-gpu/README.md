@@ -18,7 +18,7 @@ plus IFS-driven forecast setups from 12 km down to sub-km over Greater Nairobi.
 | `era5-6km/AIFS-WRF-VARIABLES.md` | Spectral nudging in WRF, model levels vs pressure levels (10 hPa top for 50 hPa), mapping of the 119 AIFS-ENS v2 fields to WRF output |
 | `africa-12km/AFRICA-12KM-PLAN.md` | 12 km all-Africa outer grid with 6 km nests: GPU memory (48 GB / 80-96 GB cases), the 2019-2026 weekly plan on it, Colab Pro+ compute units vs rented or owned 48 GB cards, and reusing a stored 12 km run for other 6 km regions |
 | `INPUT-OUTPUT-VARIABLES.md` | Fields WRF needs to start (IFS open data as read in the test run; ERA5 from the ARCO store on Google Cloud, 1940 to about a week ago), the wrfout variables written, and the committed scripts |
-| `WRF-GPU-VS-CPU.md` | One GPU vs a CPU cluster for the 10-day 12 + 6 km run: about 160 cores / 100-150 GB to match 15.3 h, AWS CPU about $75 vs GPU $8-28 per run (about 1/4) and why; measured 4 km streamed speed (about 5x slower than 6 km) |
+| `WRF-GPU-VS-CPU.md` | One GPU vs a CPU cluster for the 10-day 12 + 6 km run: about 160 cores / 100-150 GB to match 15.3 h, AWS CPU about $75 vs GPU $8-28 per run (about 1/4) and why; measured 4 km streamed speed (21 min per simulated hour, about 5.5x slower than 6 km) |
 | `downscaler/MAM-4KM-DOWNSCALER-PLAN.md` | After WRF: MAM-first 4 km ERA5-driven targets (2019-2026), critical review of the earlier plans, U-Net on the WRF grid vs an Anemoi graph on N320/O2560, imitating AIFS-ENS CRPS training, cost, evaluation |
 | `test-12km-4km/` | Same-extent 12 km + 4 km config (streamed tiles), used for the 4 km speed test |
 | `nairobi/NAIROBI-SUBKM.md` | IFS 0.25 deg -> 12 -> 3 -> 0.75 km and IFS 0.1 deg -> 3 -> 0.75/0.6/0.5 km over Greater Nairobi; largest sub-km nest that fits |

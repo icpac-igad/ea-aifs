@@ -1,5 +1,5 @@
 # Same extent as test-12km-6km (d01 402x482 at 12 km), nest at 4 km (918x1158, ratio 3, no cumulus), streamed: [tiles] on, tile 306x386.
-# Run: gpuwm go ea12-4_12h.toml --outdir run-4km-12h --products none --keep-checkpoints 1 --run-stamp off  (measured 19.5 min per simulated hour on an RTX 5000 Ada)
+# Run: gpuwm go ea12-4_12h.toml --outdir run-4km-12h --products none --keep-checkpoints 1 --run-stamp off  (measured 21.0 min per simulated hour on an RTX 5000 Ada, 12 h in 4 h 12 min)
 # Emitted by `gpuwm domain` -- polygon center 5,36.5, ladder 12-4 km.
 # Polygon buffers by domain level (outer to inner): 500, 0 km.
 # PHYSICS: morrison-mp10-ysu-mm5-noah-kf-rte-rrtmgp-v1: mp_physics 10, longwave RTE+RRTMGP, shortwave RTE+RRTMGP (radt 12 min), Kain-Fritsch cumulus, bl_pbl_physics 1, sf_surface_physics 2.

@@ -103,4 +103,4 @@ The same run with a 4 km nest (ratio 3, both extents unchanged):
 * If 4 km clearly fixes the Mozambique excess and the Lake Victoria storms, budget the training set at 4 km. That is about 3x the 6 km compute: about 40k GPU-h at this card's speed for the 8-year weekly plan, or about $5-15k on rented 80 GB cards (estimate).
 * If 6 km with a better or no cumulus scheme comes close, 6 km stays a defensible, cheaper choice.
 
-**4 km measured (2026-12-11):** the same-extent 4 km nest ran streamed on this card at 19.5 min per simulated hour (about 78 h for 10 days, about 5x the 6 km run). Details and the CPU/AWS comparison are in `../WRF-GPU-VS-CPU.md` section 5.
+**4 km measured (2026-12-11):** the same-extent 4 km nest ran streamed on this card at 21.0 min per simulated hour over a complete 12 h test (about 80-84 h for 10 days, about 5.5x the 6 km run; output check PASS). Details and the CPU/AWS comparison are in `../WRF-GPU-VS-CPU.md` section 5.

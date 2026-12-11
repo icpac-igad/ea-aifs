@@ -98,21 +98,34 @@ On the run:
 * **`gpuwm check --alloc` fails anyway.** Its allocation probe aborts at the same "29.20 GiB needed" step whatever the tile size. It appears not to account for streaming, and the run itself allocates and integrates fine.
 * **Measured resources:** 29.5 GiB of GPU memory in use, 100 % utilisation, 195 W; about 17 GiB of pinned host RAM for the streamed tiles.
 
-**Measured speed** (first 42 simulated minutes of a 12 h test started 2026-12-11; still running, so these are early figures):
+**Measured speed** (complete 12 h test, 2026-12-11, IFS 2026-12-08 00Z, hourly history; exit 0):
 
-| | 6 km (measured) | 4 km streamed (measured, early) |
+| | 6 km (measured) | 4 km streamed (measured) |
 |---|---|---|
-| Wall time per simulated hour | 3.8 min | **19.5 min** (3.1x faster than real time) |
-| 12 h forecast | about 46 min | **about 3.9 h** |
-| 10 days | 15.3 h | **about 78 h (3.2 days)** |
-| Times slower than 6 km | 1 | **about 5.1** |
+| Forecast phase, 12 h | about 46 min | **4 h 12 min** (fetch 19 s, prepare 1 min 30 s) |
+| Wall time per simulated hour | 3.8 min | **21.0 min** (2.9x faster than real time; steady at 18-21 min throughout) |
+| 10 days (projected) | 15.3 h | **about 80-84 h (3.4-3.5 days)**; the lower figure with 3-hourly history |
+| Times slower than 6 km | 1 | **about 5.5** |
+| Host memory (peak resident) | – | 37 GiB |
+| Disk, 12 h with hourly history | – | 60 GiB including prepared inputs and checkpoint |
 
-This is about 3x the arithmetic of the 6 km run, plus about 1.7x for the PCIe copies of streaming.
+This is about 3x the arithmetic of the 6 km run, plus about 1.8x for the PCIe copies of streaming.
+
+**Output check** (`tools/check_wrf_io.py outputs`): PASS on both grids. 13 hourly files each, all 43 history variables, no NaN or Inf, values in range, rain accumulating.
+
+**First 12 h, 4 km vs 6 km, same cycle.** These figures include spin-up: resolved convection takes several hours to develop, so they are not yet a fair rain comparison.
+
+| | Land-mean rain | Max | Land area > 1 mm | Cumulus share | N Mozambique-Malawi mean / max | Land T2 at 12 UTC |
+|---|---|---|---|---|---|---|
+| 6 km (Kain-Fritsch) | 0.62 mm | 158 mm | 10 % | 85 % | 1.9 / 43 mm | 28.8 C |
+| 4 km (no cumulus) | 0.32 mm | 201 mm | 4 % | 0 % | 0.9 / 61 mm | 28.6 C |
+
+The 4 km grid rains on a smaller area, with stronger peaks, as expected for resolved convection. A 3-10 day 4 km run is needed to judge the northern Mozambique-Malawi excess.
 
 Options for the same 4 km run:
 
 | Card and mode | 10-day time | Cost of one 10-day run |
 |---|---|---|
 | 80-96 GB card, fully resident | about 18-46 h (estimated) | about $20-50 on GPU marketplaces |
-| This card, streamed | about 78 h | about 15 kWh of power |
+| This card, streamed | about 80-84 h (measured rate) | about 16 kWh of power |
 | AWS CPU (about 3x the 6 km core-hours, about 6,000 core-h) | about 20 h on about 350 cores | about $225 on demand |
