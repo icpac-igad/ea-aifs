@@ -123,6 +123,11 @@ which store built the file — is in
 **Verification**
 - [`O96-icechunk-store/forecast-evaluation/`](fp16FahamuAIFSv2/O96-icechunk-store/forecast-evaluation/) — score a cycle locally against AI-WQ observations, using the competition's own code
 
+**Plans**
+- [`DeepLST/README.md`](DeepLST/README.md) — WeatherGenerator hackathon project: ensemble LST forecasting with DeepLST driven by AIFS-ENS v2 + HourGlass and the IFS 0.1° ensemble; links every plan below
+- [`hourglass-aifs-ens/HOURGLASS_PLAN.md`](hourglass-aifs-ens/HOURGLASS_PLAN.md) — hourly AIFS-ENS v2 output with HourGlass (51-member test done)
+- [`staggered-grid-wrf-gpu/README.md`](staggered-grid-wrf-gpu/README.md) — WRF on GPU over East Africa: 6 km and 4 km runs, cost, MAM 4 km downscaler plan
+
 **Research**
 - [`ts-mjo/`](fp16FahamuAIFSv2/ts-mjo/) — tropical-storm-days tracker and MJO. AIFS-ENS 2.0 emits no OLR, so Wheeler–Hendon RMM is not computable; `vpm-mjo.md` proposes VPM as the AIFS-only route
 - [`epistemic-reasoning-risk/`](fp16FahamuAIFSv2/epistemic-reasoning-risk/) — evidence nodes, Bayesian-network work, and what the store can and cannot support
